@@ -1,0 +1,65 @@
+@AbapCatalog.preserveKey: true
+@AbapCatalog:
+              {
+                sqlViewName: 'PDEADSTKATDATE',
+                compiler.compareFilter: true
+              }
+@ObjectModel:
+              { 
+                usageType:
+                          {
+                            sizeCategory: #XXL,
+                            serviceQuality: #D,
+                            dataClass:#TRANSACTIONAL
+                          }
+              }
+@VDM:
+      {
+        viewType: #COMPOSITE,
+        private: true
+      }
+@ClientHandling.algorithm: #SESSION_VARIABLE
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+
+define view P_DeadStockAtDate with parameters
+     P_Date : nsdm_reference_date
+ as select from P_MaterialStock 
+ {
+  key Material,
+  key Plant,
+  key StorageLocation,
+  key Batch,
+  key Supplier,
+  key SDDocument,
+  key SDDocumentItem,
+  key WBSElementInternalID,
+  key Customer,
+  key SpecialStockIdfgStockOwner,    
+  key InventoryStockType,
+  key InventorySpecialStockType,
+  key MaterialBaseUnit,
+  key CostEstimate,
+  
+      CompanyCode,
+      sum(MatlWrhsStkQtyInMatlBaseUnit) as MatlWrhsStkQtyAtDate,
+      _CompanyCode
+}
+where
+  MatlDocLatestPostgDate <= $parameters.P_Date
+group by
+  Material,
+  Plant,
+  StorageLocation,
+  Batch,
+  Supplier,
+  SDDocument,
+  SDDocumentItem,
+  WBSElementInternalID,
+  Customer,
+  SpecialStockIdfgStockOwner,    
+  InventoryStockType,
+  InventorySpecialStockType,
+  MaterialBaseUnit,
+  CostEstimate,
+  CompanyCode
+

@@ -1,0 +1,51 @@
+@AbapCatalog.preserveKey: true
+@AbapCatalog:
+              {
+                sqlViewName: 'PDEADSTKMVMDATES',
+                compiler.compareFilter: true
+              }
+@ObjectModel:
+              { 
+                usageType:
+                          {
+                            sizeCategory: #XXL,
+                            serviceQuality: #D,
+                            dataClass:#TRANSACTIONAL
+                          }
+              }
+@VDM:
+      {
+        viewType: #COMPOSITE,
+        private: true
+      }
+@ClientHandling.algorithm: #SESSION_VARIABLE
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+define view P_DEADSTKMVMDATES 
+  with parameters
+    P_StartDate : nsdm_reference_date,
+    P_EndDate   : nsdm_reference_date
+as
+select from P_DEADSTKMVMBASE(P_StartDate : $parameters.P_StartDate,
+                             P_EndDate   : $parameters.P_EndDate)
+{
+   key Material,
+   key Plant,
+   key StorageLocation,
+   key MaterialBaseUnit,
+   key StockIdentifyingBatch,
+   key SpecialStockIdfgSupplier,
+   key SpecialStockIdfgSalesOrder,
+   key SpecialStockIdfgSalesOrderItem,
+   key SpecialStockIdfgWBSElement,
+   key SpecialStockIdfgCustomer,
+   key SpecialStockIdfgStockOwner,
+   key InventorySpecialStockType,
+   key InventoryStockType,
+      Currency,     
+      MatlDocLatestPostgDate,
+      CnsmpnLatestPostgDate,
+      dats_days_between(MatlDocLatestPostgDate,$parameters.P_EndDate) as  NumberOfDaysSinceLastMovement,
+      dats_days_between(CnsmpnLatestPostgDate,$parameters.P_EndDate)  as  NumberOfDaysSinceLastCnsmpn
+}
+where  MatlCnsmpnQtyInMatlBaseUnit > 0
+

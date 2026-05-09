@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<Root>
+<Columns>
+	<Column Name="Material"></Column>
+	<Column Name="Plant"></Column>
+	<Column Name="StorageLocation"></Column>
+	<Column Name="MaterialBaseUnit"></Column>
+	<Column Name="StockIdentifyingBatch"></Column>
+	<Column Name="SpecialStockIdfgSupplier"></Column>
+	<Column Name="SpecialStockIdfgSalesOrder"></Column>
+	<Column Name="SpecialStockIdfgSalesOrderItem"></Column>
+	<Column Name="SpecialStockIdfgWBSElement"></Column>
+	<Column Name="SpecialStockIdfgCustomer"></Column>
+	<Column Name="SpecialStockIdfgStockOwner"></Column>
+	<Column Name="InventorySpecialStockType"></Column>
+	<Column Name="InventoryStockType"></Column>
+	<Column Name="ValuationAreaType"></Column>
+	<Column Name="MatlWrhsStkQtyOnStartDate"></Column>
+	<Column Name="StockValueInCCCrcyStart"></Column>
+	<Column Name="MatlWrhsStkQtyOnEndDate"></Column>
+	<Column Name="StockValueInCCCrcyEnd"></Column>
+	<Column Name="StockValueIncrInCCCrcy"></Column>
+	<Column Name="Currency"></Column>
+	<Column Name="CnsmpnLatestPostgDate"></Column>
+	<Column Name="MatlDocLatestPostgDate"></Column>
+	<Column Name="NumberOfDaysSinceLastCnsmpn"></Column>
+	<Column Name="NumberOfDaysSinceLastMovement"></Column>
+</Columns>
+<Rows>
+	<Row>
+		<Value>000000000047000459</Value>
+		<Value>1300</Value>
+		<Value>4000</Value>
+		<Value>ST</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>000000</Value>
+		<Value>00000000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>01</Value>
+		<Value>1</Value>
+		<Value>0.00000000000000</Value>
+		<Value>0.00</Value>
+		<Value>550.00000000000000</Value>
+		<Value>35750.00</Value>
+		<Value>35750.00</Value>
+		<Value>CZK</Value>
+		<Value>20250120</Value>
+		<Value>20250120</Value>
+		<Value>473</Value>
+		<Value>473</Value>
+	</Row>
+	<Row>
+		<Value>000000000047000459</Value>
+		<Value>1300</Value>
+		<Value>4000</Value>
+		<Value>ST</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>000000</Value>
+		<Value>00000000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>01</Value>
+		<Value>3</Value>
+		<Value>0.00000000000000</Value>
+		<Value>0.00</Value>
+		<Value>550.00000000000000</Value>
+		<Value>35750.00</Value>
+		<Value>35750.00</Value>
+		<Value>CZK</Value>
+		<Value>20250120</Value>
+		<Value>20250120</Value>
+		<Value>473</Value>
+		<Value>473</Value>
+	</Row>
+	<Row>
+		<Value>000000000047000459</Value>
+		<Value>1300</Value>
+		<Value>4000</Value>
+		<Value>ST</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>000000</Value>
+		<Value>00000000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>07</Value>
+		<Value>1</Value>
+		<Value>0.00000000000000</Value>
+		<Value>0.00</Value>
+		<Value>0.00000000000000</Value>
+		<Value>0.00</Value>
+		<Value>0.00</Value>
+		<Value>CZK</Value>
+		<Value>20250828</Value>
+		<Value>20250828</Value>
+		<Value>253</Value>
+		<Value>253</Value>
+	</Row>
+	<Row>
+		<Value>000000000047000459</Value>
+		<Value>1300</Value>
+		<Value>4000</Value>
+		<Value>ST</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>000000</Value>
+		<Value>00000000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>07</Value>
+		<Value>3</Value>
+		<Value>0.00000000000000</Value>
+		<Value>0.00</Value>
+		<Value>0.00000000000000</Value>
+		<Value>0.00</Value>
+		<Value>0.00</Value>
+		<Value>CZK</Value>
+		<Value>20250828</Value>
+		<Value>20250828</Value>
+		<Value>253</Value>
+		<Value>253</Value>
+	</Row>
+</Rows>
+</Root>

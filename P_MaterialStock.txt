@@ -1,0 +1,83 @@
+@AbapCatalog: {
+                sqlViewName: 'PMATERIALSTOCK',
+                compiler.compareFilter: true,
+                preserveKey: true
+              }
+@ObjectModel: {
+                usageType: {
+                             sizeCategory: #XXL,
+                             serviceQuality: #D,
+                             dataClass:#TRANSACTIONAL
+                           }
+             }
+
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@ClientHandling.algorithm: #SESSION_VARIABLE
+
+@VDM: {
+        private: true,
+        viewType:#COMPOSITE
+      }
+
+define view P_MaterialStock
+
+  as select from I_MaterialStock_Aggr as Main
+  
+  association [1..1]  to I_CompanyCode               as _CompanyCode       on  $projection.CompanyCode = _CompanyCode.CompanyCode
+  
+{
+      // Stock Identifier
+      --@ObjectModel.foreignKey.association: '_Material'
+  key Main.Material,
+      --@ObjectModel.foreignKey.association: '_Plant'
+  key Plant,
+      --@ObjectModel.foreignKey.association: '_StorageLocation'
+  key StorageLocation,
+  key Batch,
+      --@ObjectModel.foreignKey.association: '_Supplier'
+  key Supplier,
+  key SDDocument,
+  key SDDocumentItem,
+  key WBSElementInternalID,
+      --@ObjectModel.foreignKey.association: '_Customer'
+  key Customer,
+      --@ObjectModel.foreignKey.association: '_SpecialStockIdfgStockOwner'
+  key SpecialStockIdfgStockOwner,    
+      --@ObjectModel.foreignKey.association: '_InventoryStockType'
+  key InventoryStockType,
+      --@ObjectModel.foreignKey.association: '_InventorySpecialStockType'
+  key InventorySpecialStockType,
+      // Further Stock Groups
+      @Semantics.fiscal.yearVariant: true
+  key FiscalYearVariant,
+      @Semantics.businessDate.at: true
+  key MatlDocLatestPostgDate,
+      // Units
+      @Semantics.unitOfMeasure: true
+  key MaterialBaseUnit,
+  
+      Main.CostEstimate,
+      @ObjectModel.foreignKey.association: '_CompanyCode'
+      CompanyCode,
+
+      // Quantities
+      @Semantics.quantity.unitOfMeasure: 'MaterialBaseUnit'
+      @DefaultAggregation : #SUM
+      MatlWrhsStkQtyInMatlBaseUnit,
+      @Semantics.quantity.unitOfMeasure: 'MaterialBaseUnit'
+      @DefaultAggregation : #SUM
+      MatlCnsmpnQtyInMatlBaseUnit,
+      @Semantics.quantity.unitOfMeasure: 'MaterialBaseUnit'
+      @DefaultAggregation : #SUM
+      MatlStkIncrQtyInMatlBaseUnit,
+      @Semantics.quantity.unitOfMeasure: 'MaterialBaseUnit'
+      @DefaultAggregation : #SUM
+      MatlStkDecrQtyInMatlBaseUnit,
+     
+      _CompanyCode
+
+}                              
+  
+
+  
+ 

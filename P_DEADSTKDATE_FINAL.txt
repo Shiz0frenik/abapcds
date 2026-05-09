@@ -1,0 +1,93 @@
+@AbapCatalog.preserveKey: true
+@AbapCatalog:
+              {
+                sqlViewName: 'PDEADSTKDATFN',
+                compiler.compareFilter: true
+              }
+@ObjectModel:
+              { 
+                usageType:
+                          {
+                            sizeCategory: #XXL,
+                            serviceQuality: #D,
+                            dataClass:#TRANSACTIONAL
+                          }
+              }
+@VDM:
+      {
+        viewType: #COMPOSITE,
+        private: true
+      }
+@ClientHandling.algorithm: #SESSION_VARIABLE
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+define view P_DEADSTKDATE_FINAL 
+with parameters
+     P_StartDate              : nsdm_reference_date,
+     P_EndDate                : nsdm_reference_date
+as select from P_DEADSTKDATE_SUM (P_StartDate: $parameters.P_StartDate,
+                                  P_EndDate:   $parameters.P_EndDate) as Main
+                                  
+  left outer to one join I_CurrentMatlPriceByCostEst as _CurrentInvtryPrice on  Main.CostEstimate = _CurrentInvtryPrice.CostEstimate 
+                                                                            and Main.Plant        = _CurrentInvtryPrice.ValuationArea   
+                                                                                                             
+{
+  key Main.Material,
+  key Plant,
+  key StorageLocation,
+  key Batch                                         as StockIdentifyingBatch,
+  key Supplier                                      as SpecialStockIdfgSupplier,
+  key SDDocument                                    as SpecialStockIdfgSalesOrder,
+  key SDDocumentItem                                as SpecialStockIdfgSalesOrderItem,
+  key WBSElementInternalID                          as SpecialStockIdfgWBSElement,
+  key Customer                                      as SpecialStockIdfgCustomer,
+  key SpecialStockIdfgStockOwner                    as SpecialStockIdfgStockOwner,
+  key InventorySpecialStockType,   
+  key InventoryStockType,
+  key MaterialBaseUnit,
+  key Main.CostEstimate,
+  key cast('1' as bwkrs_cus) as ValuationAreaType,     -- Valuation area is Plant  
+  
+      CompanyCode,
+      MatlWrhsStkQtyOnStartDate,
+      MatlWrhsStkQtyOnEndDate,
+      MatlWrhsStkQtyOnEndDate-MatlWrhsStkQtyOnStartDate as MatlWrhsStkQtyIn,
+      _CurrentInvtryPrice.InventoryPrice,
+      _CurrentInvtryPrice.MaterialPriceUnitQty,
+      _CompanyCode
+      
+}
+
+union all
+
+  select from P_DEADSTKDATE_SUM (P_StartDate: $parameters.P_StartDate,
+                                 P_EndDate:   $parameters.P_EndDate) as Main
+                                  
+  left outer to one join I_CurrentMatlPriceByCostEst as _CurrentInvtryPrice on  Main.CostEstimate = _CurrentInvtryPrice.CostEstimate 
+                                                                            and Main.CompanyCode  = _CurrentInvtryPrice.ValuationArea   
+                                                                                                             
+{
+  key Main.Material,
+  key Plant,
+  key StorageLocation,
+  key Batch                                         as StockIdentifyingBatch,
+  key Supplier                                      as SpecialStockIdfgSupplier,
+  key SDDocument                                    as SpecialStockIdfgSalesOrder,
+  key SDDocumentItem                                as SpecialStockIdfgSalesOrderItem,
+  key WBSElementInternalID                          as SpecialStockIdfgWBSElement,
+  key Customer                                      as SpecialStockIdfgCustomer,
+  key SpecialStockIdfgStockOwner                    as SpecialStockIdfgStockOwner,
+  key InventorySpecialStockType,   
+  key InventoryStockType,
+  key MaterialBaseUnit,
+  key Main.CostEstimate,
+  key cast('3' as bwkrs_cus) as ValuationAreaType,     -- Valuation area is Company Code 
+  
+      CompanyCode,
+      MatlWrhsStkQtyOnStartDate,
+      MatlWrhsStkQtyOnEndDate,
+      MatlWrhsStkQtyOnEndDate-MatlWrhsStkQtyOnStartDate as MatlWrhsStkQtyIn,
+      _CurrentInvtryPrice.InventoryPrice,
+      _CurrentInvtryPrice.MaterialPriceUnitQty,
+      _CompanyCode
+      
+}

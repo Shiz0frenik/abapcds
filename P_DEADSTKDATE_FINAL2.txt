@@ -1,0 +1,75 @@
+@AbapCatalog.preserveKey: true
+@AbapCatalog:
+              {
+                sqlViewName: 'PDEADSTKDATFN2',
+                compiler.compareFilter: true
+              }
+@ObjectModel:
+              { 
+                usageType:
+                          {
+                            sizeCategory: #XXL,
+                            serviceQuality: #D,
+                            dataClass:#TRANSACTIONAL
+                          }
+              }
+@VDM:
+      {
+        viewType: #COMPOSITE,
+        private: true
+      }
+@ClientHandling.algorithm: #SESSION_VARIABLE
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+define view P_DEADSTKDATE_FINAL2 
+with parameters
+     P_StartDate              : nsdm_reference_date,
+     P_EndDate                : nsdm_reference_date
+as select from P_DEADSTKDATE_FINAL(P_StartDate: $parameters.P_StartDate,
+                                P_EndDate:   $parameters.P_EndDate)
+{
+  key Material,
+  key Plant,
+  key StorageLocation,
+  key StockIdentifyingBatch,
+  key SpecialStockIdfgSupplier,
+  key SpecialStockIdfgSalesOrder,
+  key SpecialStockIdfgSalesOrderItem,
+  key SpecialStockIdfgWBSElement,
+  key SpecialStockIdfgCustomer,
+  key SpecialStockIdfgStockOwner,  
+  key InventorySpecialStockType,   
+  key InventoryStockType,
+  key MaterialBaseUnit,
+  key CostEstimate,
+  key ValuationAreaType,    
+  
+      CompanyCode,
+      MatlWrhsStkQtyOnStartDate,
+      cast( ROUND(
+                   cast(MatlWrhsStkQtyOnStartDate as abap.dec( 21, 3 )) *
+                   DIVISION(
+                              cast(InventoryPrice as abap.dec( 11, 2 )),
+                              cast(MaterialPriceUnitQty as abap.dec( 5, 0 )),
+                              5
+                           )
+                    , 2
+                 )
+                as abap.dec( 18, 2 )
+          )  as StockValueInCCCrcyStart,
+      MatlWrhsStkQtyOnEndDate,
+      cast( ROUND(
+                   cast(MatlWrhsStkQtyOnEndDate as abap.dec( 21, 3 )) *
+                   DIVISION(
+                              cast(InventoryPrice as abap.dec( 11, 2 )),
+                              cast(MaterialPriceUnitQty as abap.dec( 5, 0 )),
+                              5
+                           )
+                    , 2
+                 )
+                as abap.dec( 18, 2 )
+          )  as StockValueInCCCrcyEnd,
+      MatlWrhsStkQtyIn,
+      _CompanyCode.Currency as Currency
+}
+where MatlWrhsStkQtyIn > 0
+

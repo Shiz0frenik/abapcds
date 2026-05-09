@@ -1,0 +1,55 @@
+@AbapCatalog.preserveKey: true
+@AbapCatalog:
+              {
+                sqlViewName: 'PDEADSTKDATFN3',
+                compiler.compareFilter: true
+              }
+@ObjectModel:
+              { 
+                usageType:
+                          {
+                            sizeCategory: #XXL,
+                            serviceQuality: #D,
+                            dataClass:#TRANSACTIONAL
+                          }
+              }
+@VDM:
+      {
+        viewType: #COMPOSITE,
+        private: true
+      }
+@ClientHandling.algorithm: #SESSION_VARIABLE
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+define view P_DEADSTKDATE_FINAL3 
+with parameters
+     P_StartDate              : nsdm_reference_date,
+     P_EndDate                : nsdm_reference_date
+as select from P_DEADSTKDATE_FINAL2(P_StartDate: $parameters.P_StartDate,
+                                    P_EndDate:   $parameters.P_EndDate)
+{
+  key Material,
+  key Plant,
+  key StorageLocation,
+  key StockIdentifyingBatch,
+  key SpecialStockIdfgSupplier,
+  key SpecialStockIdfgSalesOrder,
+  key SpecialStockIdfgSalesOrderItem,
+  key SpecialStockIdfgWBSElement,
+  key SpecialStockIdfgCustomer,
+  key SpecialStockIdfgStockOwner                as SpecialStockIdfgStockOwner,
+  key InventorySpecialStockType,   
+  key InventoryStockType,
+  key MaterialBaseUnit,
+  key CostEstimate,
+  key ValuationAreaType,  
+    
+  MatlWrhsStkQtyOnStartDate,
+  StockValueInCCCrcyStart,
+  MatlWrhsStkQtyOnEndDate,  
+  StockValueInCCCrcyEnd,
+  StockValueInCCCrcyEnd-StockValueInCCCrcyStart as StockValueIncrInCCCrcy,
+  MatlWrhsStkQtyIn,
+  Currency
+}
+where MatlWrhsStkQtyIn > 0
+

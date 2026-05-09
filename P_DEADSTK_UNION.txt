@@ -1,0 +1,125 @@
+@AbapCatalog.preserveKey: true
+@AbapCatalog:
+              {
+                sqlViewName: 'PDEADSTKUNION',
+                compiler.compareFilter: true
+              }
+@ObjectModel:
+              { 
+                usageType:
+                          {
+                            sizeCategory: #XXL,
+                            serviceQuality: #D,
+                            dataClass:#TRANSACTIONAL
+                          }
+              }
+@VDM:
+      {
+        viewType: #COMPOSITE,
+        private: true
+      }
+@ClientHandling.algorithm: #SESSION_VARIABLE
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+define view P_DEADSTK_UNION 
+with parameters
+     P_StartDate              : nsdm_reference_date,
+     P_EndDate                : nsdm_reference_date
+as select from P_DEADSTKDATE_FINAL3 (P_StartDate: $parameters.P_StartDate,
+                                     P_EndDate:   $parameters.P_EndDate) 
+{
+  key Material,
+  key Plant,
+  key StorageLocation,
+  key MaterialBaseUnit,
+  key StockIdentifyingBatch,
+  key SpecialStockIdfgSupplier,
+  key SpecialStockIdfgSalesOrder,
+  key SpecialStockIdfgSalesOrderItem,
+  key SpecialStockIdfgWBSElement,
+  key SpecialStockIdfgCustomer,
+  key SpecialStockIdfgStockOwner,
+  key InventorySpecialStockType,
+  key InventoryStockType,
+  key ValuationAreaType,  
+    
+    cast(MatlWrhsStkQtyOnStartDate as abap.dec( 31, 14))                               as MatlWrhsStkQtyOnStartDate,
+  @Semantics: { amount: { currencyCode: 'Currency' } }
+    cast(StockValueInCCCrcyStart as nsdm_stock_value_startdate )                       as StockValueInCCCrcyStart,
+    cast(MatlWrhsStkQtyOnEndDate as abap.dec( 31, 14))                                 as MatlWrhsStkQtyOnEndDate,
+  @Semantics: { amount: { currencyCode: 'Currency' } }
+    cast(StockValueInCCCrcyEnd as nsdm_stock_value_enddate)                            as StockValueInCCCrcyEnd,
+  @Semantics: { amount: { currencyCode: 'Currency' } }
+    cast(StockValueInCCCrcyEnd - StockValueInCCCrcyStart as nsdm_stock_value_increase) as StockValueIncrInCCCrcy,
+    Currency,
+    cast ('00000000' as abap.dats)                                                     as MatlDocLatestPostgDate,   
+    cast ('00000000' as abap.dats)                                                     as CnsmpnLatestPostgDate,      
+    cast (0 as abap.int4)                                                              as NumberOfDaysSinceLastMovement,   
+    cast (0 as abap.int4)                                                              as NumberOfDaysSinceLastCnsmpn
+} 
+where StockValueIncrInCCCrcy > 0
+union all select from P_DEADSTKMVMDATES (P_StartDate: $parameters.P_StartDate,
+                                         P_EndDate:   $parameters.P_EndDate) 
+{
+   
+  key Material,
+  key Plant,
+  key StorageLocation,
+  key MaterialBaseUnit,
+  key StockIdentifyingBatch,
+  key SpecialStockIdfgSupplier,
+  key SpecialStockIdfgSalesOrder,
+  key SpecialStockIdfgSalesOrderItem,
+  key SpecialStockIdfgWBSElement,
+  key SpecialStockIdfgCustomer,
+  key SpecialStockIdfgStockOwner,
+  key InventorySpecialStockType,
+  key InventoryStockType,
+  key cast('1' as bwkrs_cus) as ValuationAreaType,     -- Valuation area is Plant  
+  
+    cast(0 as abap.dec( 31, 14))                                 as MatlWrhsStkQtyOnStartDate,
+  @Semantics: { amount: { currencyCode: 'Currency' } }
+    cast(0 as nsdm_stock_value_startdate)                        as StockValueInCCCrcyStart,
+    cast(0 as abap.dec( 31, 14))                                 as MatlWrhsStkQtyOnEndDate,
+  @Semantics: { amount: { currencyCode: 'Currency' } }
+    cast(0 as nsdm_stock_value_enddate)                          as StockValueInCCCrcyEnd,
+  @Semantics: { amount: { currencyCode: 'Currency' } }
+    cast(0 as nsdm_stock_value_increase)                         as StockValueIncrInCCCrcy,
+    Currency,
+    cast (MatlDocLatestPostgDate as abap.dats)                   as MatlDocLatestPostgDate ,   
+    cast (CnsmpnLatestPostgDate as abap.dats)                    as CnsmpnLatestPostgDate,    
+    cast (NumberOfDaysSinceLastMovement as abap.int4)            as NumberOfDaysSinceLastMovement,   
+    cast ( NumberOfDaysSinceLastCnsmpn as abap.int4)             as NumberOfDaysSinceLastCnsmpn
+}
+union all select from P_DEADSTKMVMDATES (P_StartDate: $parameters.P_StartDate,
+                                         P_EndDate:   $parameters.P_EndDate) 
+{
+   
+  key Material,
+  key Plant,
+  key StorageLocation,
+  key MaterialBaseUnit,
+  key StockIdentifyingBatch,
+  key SpecialStockIdfgSupplier,
+  key SpecialStockIdfgSalesOrder,
+  key SpecialStockIdfgSalesOrderItem,
+  key SpecialStockIdfgWBSElement,
+  key SpecialStockIdfgCustomer,
+  key SpecialStockIdfgStockOwner,
+  key InventorySpecialStockType,
+  key InventoryStockType,
+  key cast('3' as bwkrs_cus) as ValuationAreaType,     -- Valuation area is Company Code  
+  
+    cast(0 as abap.dec( 31, 14))                                 as MatlWrhsStkQtyOnStartDate,
+  @Semantics: { amount: { currencyCode: 'Currency' } }
+    cast(0 as nsdm_stock_value_startdate)                        as StockValueInCCCrcyStart,
+    cast(0 as abap.dec( 31, 14))                                 as MatlWrhsStkQtyOnEndDate,
+  @Semantics: { amount: { currencyCode: 'Currency' } }
+    cast(0 as nsdm_stock_value_enddate)                          as StockValueInCCCrcyEnd,
+  @Semantics: { amount: { currencyCode: 'Currency' } }
+    cast(0 as nsdm_stock_value_increase)                         as StockValueIncrInCCCrcy,
+    Currency,
+    cast (MatlDocLatestPostgDate as abap.dats)                   as MatlDocLatestPostgDate ,   
+    cast (CnsmpnLatestPostgDate as abap.dats)                    as CnsmpnLatestPostgDate,    
+    cast (NumberOfDaysSinceLastMovement as abap.int4)            as NumberOfDaysSinceLastMovement,   
+    cast ( NumberOfDaysSinceLastCnsmpn as abap.int4)             as NumberOfDaysSinceLastCnsmpn
+}

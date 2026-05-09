@@ -1,0 +1,66 @@
+@AbapCatalog.preserveKey: true
+@AbapCatalog:
+              {
+                sqlViewName: 'PDEADSTKDATSUM',
+                compiler.compareFilter: true
+              }
+@ObjectModel:
+              { 
+                usageType:
+                          {
+                            sizeCategory: #XXL,
+                            serviceQuality: #D,
+                            dataClass:#TRANSACTIONAL
+                          }
+              }
+@VDM:
+      {
+        viewType: #COMPOSITE,
+        private: true
+      }
+@ClientHandling.algorithm: #SESSION_VARIABLE
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+define view P_DEADSTKDATE_SUM
+with parameters
+     P_StartDate : nsdm_reference_date,
+     P_EndDate   : nsdm_reference_date
+as select from P_DEADSTKDATE_UNION (P_StartDate: $parameters.P_StartDate,
+                                    P_EndDate:   $parameters.P_EndDate)
+{
+  key Material,
+  key Plant,
+  key StorageLocation,
+  key Batch,
+  key Supplier,
+  key SDDocument,
+  key SDDocumentItem,
+  key WBSElementInternalID,
+  key Customer,
+  key SpecialStockIdfgStockOwner,    
+  key InventoryStockType,
+  key InventorySpecialStockType,
+  key MaterialBaseUnit,
+  key CostEstimate,
+  
+      CompanyCode,
+      sum( MatlWrhsStkQtyOnStartDate ) as MatlWrhsStkQtyOnStartDate, 
+      sum( MatlWrhsStkQtyOnEndDate )   as MatlWrhsStkQtyOnEndDate,
+      _CompanyCode
+}
+group by
+  Material,
+  Plant,
+  StorageLocation,
+  Batch,
+  Supplier,
+  SDDocument,
+  SDDocumentItem,
+  WBSElementInternalID,
+  Customer,
+  SpecialStockIdfgStockOwner,    
+  InventoryStockType,
+  InventorySpecialStockType,
+  MaterialBaseUnit,
+  CostEstimate,
+  CompanyCode
+

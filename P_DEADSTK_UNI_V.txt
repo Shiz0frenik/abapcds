@@ -1,0 +1,71 @@
+@AbapCatalog.preserveKey: true
+@AbapCatalog:
+              {
+                sqlViewName: 'PDEADSTKUNIV',
+                compiler.compareFilter: true
+              }
+@ObjectModel:
+              { 
+                usageType:
+                          {
+                            sizeCategory: #XXL,
+                            serviceQuality: #D,
+                            dataClass:#TRANSACTIONAL
+                          }
+              }
+@VDM:
+      {
+        viewType: #COMPOSITE,
+        private: true
+      }
+@ClientHandling.algorithm: #SESSION_VARIABLE
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+define view P_DEADSTK_UNI_V 
+with parameters
+     P_StartDate              : nsdm_reference_date,
+     P_EndDate                : nsdm_reference_date
+as select from P_DEADSTK_UNION (P_StartDate: $parameters.P_StartDate,
+                                P_EndDate:   $parameters.P_EndDate) 
+{
+  key Material,
+  key Plant,
+  key StorageLocation,
+  key MaterialBaseUnit,
+  key StockIdentifyingBatch,
+  key SpecialStockIdfgSupplier,
+  key SpecialStockIdfgSalesOrder,
+  key SpecialStockIdfgSalesOrderItem,
+  key SpecialStockIdfgWBSElement,
+  key SpecialStockIdfgCustomer,
+  key SpecialStockIdfgStockOwner,
+  key InventorySpecialStockType,
+  key InventoryStockType,
+  key ValuationAreaType,    
+  
+      sum( MatlWrhsStkQtyOnStartDate )     as MatlWrhsStkQtyOnStartDate,
+      sum( StockValueInCCCrcyStart )       as StockValueInCCCrcyStart,
+      sum( MatlWrhsStkQtyOnEndDate )       as MatlWrhsStkQtyOnEndDate,
+      sum( StockValueInCCCrcyEnd )         as StockValueInCCCrcyEnd,
+      sum( StockValueIncrInCCCrcy )        as StockValueIncrInCCCrcy,
+      max( Currency )                      as Currency,
+      max( CnsmpnLatestPostgDate )         as CnsmpnLatestPostgDate,
+      max( MatlDocLatestPostgDate )        as MatlDocLatestPostgDate,
+      max( NumberOfDaysSinceLastCnsmpn )   as NumberOfDaysSinceLastCnsmpn,
+      max( NumberOfDaysSinceLastMovement ) as NumberOfDaysSinceLastMovement
+} 
+group by
+  Material,
+  Plant,
+  StorageLocation,
+  StockIdentifyingBatch,
+  SpecialStockIdfgSupplier,
+  SpecialStockIdfgSalesOrder,
+  SpecialStockIdfgSalesOrderItem,
+  SpecialStockIdfgWBSElement,
+  SpecialStockIdfgCustomer,
+  SpecialStockIdfgStockOwner,
+  InventorySpecialStockType,
+  InventoryStockType,
+  ValuationAreaType,  
+  MaterialBaseUnit
+

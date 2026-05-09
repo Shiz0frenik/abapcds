@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<Root>
+<Columns>
+	<Column Name="Material"></Column>
+	<Column Name="Plant"></Column>
+	<Column Name="StorageLocation"></Column>
+	<Column Name="Batch"></Column>
+	<Column Name="Supplier"></Column>
+	<Column Name="SDDocument"></Column>
+	<Column Name="SDDocumentItem"></Column>
+	<Column Name="WBSElementInternalID"></Column>
+	<Column Name="Customer"></Column>
+	<Column Name="SpecialStockIdfgStockOwner"></Column>
+	<Column Name="InventoryStockType"></Column>
+	<Column Name="InventorySpecialStockType"></Column>
+	<Column Name="MaterialBaseUnit"></Column>
+	<Column Name="CostEstimate"></Column>
+	<Column Name="CompanyCode"></Column>
+	<Column Name="MatlWrhsStkQtyOnStartDate"></Column>
+	<Column Name="MatlWrhsStkQtyOnEndDate"></Column>
+</Columns>
+<Rows>
+	<Row>
+		<Value>000000000047000459</Value>
+		<Value>1300</Value>
+		<Value>4000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>000000</Value>
+		<Value>00000000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>07</Value>
+		<Value></Value>
+		<Value>ST</Value>
+		<Value>000101234661</Value>
+		<Value>1300</Value>
+		<Value>2.00000000000000</Value>
+		<Value>0.00000000000000</Value>
+	</Row>
+	<Row>
+		<Value>000000000047000459</Value>
+		<Value>1300</Value>
+		<Value>4000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>000000</Value>
+		<Value>00000000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>01</Value>
+		<Value></Value>
+		<Value>ST</Value>
+		<Value>000101234661</Value>
+		<Value>1300</Value>
+		<Value>0.00000000000000</Value>
+		<Value>550.00000000000000</Value>
+	</Row>
+	<Row>
+		<Value>000000000047000459</Value>
+		<Value>1300</Value>
+		<Value>5110</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>000000</Value>
+		<Value>00000000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>01</Value>
+		<Value></Value>
+		<Value>ST</Value>
+		<Value>000101234661</Value>
+		<Value>1300</Value>
+		<Value>0.00000000000000</Value>
+		<Value>0.00000000000000</Value>
+	</Row>
+	<Row>
+		<Value>000000000047000459</Value>
+		<Value>1300</Value>
+		<Value>4100</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>000000</Value>
+		<Value>00000000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>02</Value>
+		<Value></Value>
+		<Value>ST</Value>
+		<Value>000101234661</Value>
+		<Value>1300</Value>
+		<Value>0.00000000000000</Value>
+		<Value>0.00000000000000</Value>
+	</Row>
+	<Row>
+		<Value>000000000047000459</Value>
+		<Value>1300</Value>
+		<Value>4100</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>000000</Value>
+		<Value>00000000</Value>
+		<Value></Value>
+		<Value></Value>
+		<Value>01</Value>
+		<Value></Value>
+		<Value>ST</Value>
+		<Value>000101234661</Value>
+		<Value>1300</Value>
+		<Value>0.00000000000000</Value>
+		<Value>0.00000000000000</Value>
+	</Row>
+</Rows>
+</Root>
